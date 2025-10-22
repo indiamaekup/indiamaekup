@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>India Mae — Portfolio</title>
+<style>
+:root{--royal:#1A237E;--gap:12px;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;font-family: Arial, Helvetica, sans-serif;background:var(--bg);color:#111}
+.header{max-width:1200px;margin:40px auto 10px;padding:0 20px;text-align:center}
+.name{font-family: 'Times New Roman', Times, serif;font-size:44px;color:var(--royal);letter-spacing:2px;margin:0;font-weight:700}
+.title{font-size:14px;color:#222;margin-top:6px;letter-spacing:1px}
+.rule{width:80px;height:4px;background:var(--royal);margin:16px auto;border-radius:2px}
+.contact{margin-top:8px;font-size:13px;color:#444}
+.skills{margin-top:10px;font-size:13px;color:#333}
+.container{max-width:1200px;margin:28px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap);align-items:start}
+.card{position:relative;overflow:hidden;border-radius:6px;background:#fff;cursor:pointer}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,0.12));opacity:0;transition:opacity .35s}
+.card:hover::after{opacity:1}
+.footer{text-align:center;padding:28px 10px;color:#666;font-size:13px}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal img{max-width:90%;max-height:85%;box-shadow:0 10px 40px rgba(0,0,0,0.6);border-radius:6px}
+.modal .close{position:absolute;top:22px;right:28px;color:#fff;font-size:24px;cursor:pointer}
+
+@media (max-width:600px){.name{font-size:30px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="name">INDIA MAE</div>
+  <div class="title">Film &amp; Television Makeup Artist — SFX &amp; Beauty</div>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="contact">📍 NYC • indiawebermakeup@gmail.com • 413-335-4005 • IG: @indiamaekup</div>
+  <div class="skills">SFX Makeup • Simulated Injury • Prosthetic Design • On-Set Continuity • Character Makeup • Beauty &amp; Editorial</div>
+</header>
+<main class="container">
+  <section class="grid" id="gallery">
+    <div class="card fade-in"><img src="images/01_BTS1.jpg" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/02_BTS2.jpg" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/03_BTS3.jpg" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/CHARACTER1.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/CHARACTER2.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/CHARACTER3.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX1.heic" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX2.heic" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX3.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX4.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX5.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX6.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX7.HEIC" alt="Portfolio image" loading="lazy"></div>
+    <div class="card fade-in"><img src="images/SFX9.heic" alt="Portfolio image" loading="lazy"></div>
+
+  </section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-hidden="true">
+  <div class="close" id="closeBtn">&times;</div>
+  <img id="modalImg" src="" alt="Enlarged image">
+</div>
+<footer class="footer">© India Mae — Film &amp; Television Makeup Artist • SFX &amp; Simulated Injury</footer>
+<script>
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, {threshold: 0.12});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+const modal = document.getElementById('modal'); const modalImg = document.getElementById('modalImg'); const closeBtn = document.getElementById('closeBtn');
+document.querySelectorAll('.card img').forEach(img => { img.addEventListener('click', (e) => { modal.classList.add('open'); modalImg.src = e.currentTarget.src; modal.setAttribute('aria-hidden','false'); }); });
+closeBtn.addEventListener('click', () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); });
+modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } });
+</script>
+</body>
+</html>
